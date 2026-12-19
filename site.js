@@ -64,22 +64,25 @@
   let rx=innerWidth/2, ry=innerHeight/2, tx=rx, ty=ry, last=0, lx=0, ly=0;
   addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;dot.style.transform=`translate(${tx}px,${ty}px)`;
     const now=performance.now(), dist=Math.hypot(tx-lx,ty-ly);
-    if(!reduce&&now-last>45&&dist>14){last=now;lx=tx;ly=ty;spawn(tx,ty,1);} },{passive:true});
-  (function loop(){rx+=(tx-rx)*0.16;ry+=(ty-ry)*0.16;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
+    if(!reduce&&!ring.classList.contains('mini')&&now-last>45&&dist>14){last=now;lx=tx;ly=ty;spawn(tx,ty,1);} },{passive:true});
+  (function loop(){const L=ring.classList.contains('mini')?0.45:0.16;rx+=(tx-rx)*L;ry+=(ty-ry)*L;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
   function spawn(x,y,n,burst){for(let i=0;i<n;i++){const s=document.createElement('b');s.className='cur-bit';s.textContent=(Math.random()*10|0);
     const a=Math.random()*Math.PI*2, v=burst?40+Math.random()*60:8+Math.random()*14;
     s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.cos(a)*v)+'px');s.style.setProperty('--dy',(burst?Math.sin(a)*v:-20-Math.random()*30)+'px');
     document.body.appendChild(s);setTimeout(()=>s.remove(),900);}}
   addEventListener('pointerdown',e=>{ring.classList.add('down');if(!reduce)spawn(e.clientX,e.clientY,10,true);});
   addEventListener('pointerup',()=>ring.classList.remove('down'));
-  document.addEventListener('pointerover',e=>{const t=e.target.closest('a,button,[data-cursor]');
+  document.addEventListener('pointerover',e=>{
+    const inNav=!!e.target.closest('.mast'); ring.classList.toggle('mini',inNav); dot.classList.toggle('mini',inNav);
+    if(inNav){ring.classList.remove('hover','label');return;}
+    const t=e.target.closest('a,button,[data-cursor]');
     if(t){ring.classList.add('hover');const lab=t.dataset.cursor||'';ring.querySelector('span').textContent=lab;ring.classList.toggle('label',!!lab);}
     else ring.classList.remove('hover','label');});
   document.addEventListener('mouseleave',()=>{ring.style.opacity=0;dot.style.opacity=0;});
   document.addEventListener('mouseenter',()=>{ring.style.opacity='';dot.style.opacity='';});
   // magnetic nav + buttons
   document.querySelectorAll('.mast nav a,.logo,.meta a').forEach(a=>{
-    a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.3}px,${(e.clientY-r.top-r.height/2)*0.4}px)`;});
+    a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.12}px,${(e.clientY-r.top-r.height/2)*0.15}px)`;});
     a.addEventListener('pointerleave',()=>{a.style.transform='';});});
 })();
 

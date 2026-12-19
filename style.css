@@ -131,3 +131,10 @@ canvas.matrix{position:absolute;inset:0;z-index:0;pointer-events:none}
 [data-react] i{font-variation-settings:"SCAN" 50}
 [data-react] i.sp{width:.45em}
 .piece .note{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);color:var(--dim);font-size:12px;line-height:1.7;max-width:60ch}
+
+/* thin cursor inside the nav bar so small links are easy to hit */
+.cur-ring.mini{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:1px;border-radius:50%;background:transparent;mix-blend-mode:normal;border-color:var(--ink)}
+.cur-ring.mini::before,.cur-ring.mini::after{opacity:0}
+.cur-ring::before,.cur-ring::after{transition:opacity .2s}
+.cur-dot.mini{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%}
+.mast nav a{padding:2px 0}
