@@ -129,3 +129,4 @@ canvas.matrix{position:absolute;inset:0;z-index:0;pointer-events:none}
 /* legible pixel default */
 .wordmark,.ticker div,.facts b,.r-n,.piece-n,.foot-big,.cur-bit,.bmat{font-variation-settings:"SCAN" 50}
 [data-react] i{font-variation-settings:"SCAN" 50}
+[data-react] i.sp{width:.45em}
