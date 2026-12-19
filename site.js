@@ -90,14 +90,21 @@
   if(!list.length||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   list.forEach(src=>{const i=new Image();i.src=src;}); // preload
   let idx=0,lx=null,ly=null,z=1; const STEP=innerWidth<700?55:80, MAX=7, live=[];
+  const rowEl=cover.querySelector('.cover-row'), wm=cover.querySelector('.wordmark');
+  function zone(){ // band between the top labels and the name: photos live only here
+    const r=cover.getBoundingClientRect(), top=rowEl.getBoundingClientRect().bottom-r.top+12, bot=wm.getBoundingClientRect().top-r.top-12;
+    const h=Math.max(0,bot-top), w=Math.min(Math.max(90,innerWidth*0.12),185,h/1.25);
+    return {r,top,bot,w,h:w*1.25};}
   cover.addEventListener('pointermove',e=>{
-    const r=cover.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const Z=zone(), x0=e.clientX-Z.r.left, y0=e.clientY-Z.r.top;
+    if(y0<Z.top||y0>Z.bot||Z.w<60){lx=null;return;}
+    const pad=Z.w*0.75, x=Math.min(Math.max(x0,pad),Z.r.width-pad), y=Math.min(Math.max(y0,Z.top+Z.h*0.6),Z.bot-Z.h*0.6);
     if(lx===null){lx=x;ly=y;}
     if(Math.hypot(x-lx,y-ly)<STEP) return;
     const dx=x-lx; lx=x;ly=y;
     const img=document.createElement('img'); img.className='trail'; img.alt=''; img.src=list[idx++%list.length];
-    img.style.left=x+'px'; img.style.top=y+'px'; img.style.zIndex=z++;
-    img.style.setProperty('--rot',(Math.max(-1,Math.min(1,dx/120))*8+(Math.random()*6-3)).toFixed(1)+'deg');
+    img.style.left=x+'px'; img.style.top=y+'px'; img.style.width=Z.w+'px'; img.style.zIndex=z++;
+    img.style.setProperty('--rot',(Math.max(-1,Math.min(1,dx/120))*5+(Math.random()*4-2)).toFixed(1)+'deg');
     cover.appendChild(img); live.push(img);
     if(live.length>MAX){const old=live.shift();old.classList.add('out');setTimeout(()=>old.remove(),500);}
     setTimeout(()=>{if(img.isConnected){img.classList.add('out');setTimeout(()=>img.remove(),500);const k=live.indexOf(img);if(k>-1)live.splice(k,1);}},1100);
