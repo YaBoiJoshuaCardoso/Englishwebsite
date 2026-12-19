@@ -89,7 +89,7 @@
   let list=[]; try{list=JSON.parse(cover.dataset.trail||'[]');}catch(e){}
   if(!list.length||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   list.forEach(src=>{const i=new Image();i.src=src;}); // preload
-  let idx=0,lx=null,ly=null,z=1; const STEP=innerWidth<700?70:100, MAX=7, live=[];
+  let idx=0,lx=null,ly=null,z=1; const STEP=innerWidth<700?55:80, MAX=7, live=[];
   cover.addEventListener('pointermove',e=>{
     const r=cover.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
     if(lx===null){lx=x;ly=y;}
